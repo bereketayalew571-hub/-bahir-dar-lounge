@@ -1,0 +1,21 @@
+{
+  "menu": [
+    { "id": "draft_1", "name": "ድራፍት (Draft Beer)", "price": 65, "category": "draft_beer", "available": true },
+    { "id": "st_george", "name": "ሴንት ጆርጅ ቢራ (St. George)", "price": 85, "category": "draft_beer", "available": true },
+    { "id": "walia", "name": "ዋልያ ቢራ (Walia Beer)", "price": 85, "category": "draft_beer", "available": true },
+    { "id": "bedele", "name": "በደሌ ስፔሻል (Bedele Special)", "price": 90, "category": "draft_beer", "available": true },
+    { "id": "coca", "name": "ኮካ ኮላ / ስፕራይት", "price": 50, "category": "soft_water", "available": true },
+    { "id": "water", "name": "የታሸገ ውሃ (1 ሊትር)", "price": 40, "category": "soft_water", "available": true },
+    { "id": "black_label", "name": "ብላክ ሌብል (Shot)", "price": 350, "category": "spirits", "available": true },
+    { "id": "double_black", "name": "ደብል ብላክ (Shot)", "price": 450, "category": "spirits", "available": true },
+    { "id": "tibs", "name": "የበሬ ጥብስ (መክሰስ)", "price": 420, "category": "food", "available": true },
+    { "id": "kitfo", "name": "ልዩ ክትፎ", "price": 500, "category": "food", "available": true }
+  ],
+  "orders": [],
+  "waiterCalls": [],
+  "dailySales": [],
+  "pins": {
+    "bartender": "0000",
+    "admin": "1234"
+  }
+}

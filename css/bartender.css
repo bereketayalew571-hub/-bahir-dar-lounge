@@ -1,0 +1,310 @@
+.bartender-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bartender-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 24px;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-btn,
+.header-link {
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.header-btn:hover,
+.header-link:hover {
+  border-color: var(--accent);
+}
+
+.bartender-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* የአስተናጋጅ ጥሪዎች */
+.waiter-section {
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.waiter-calls-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.waiter-call-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.waiter-call-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+.resolve-call-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--success);
+  color: #052e16;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 3 ዓምድ የትዕዛዝ ቦርድ */
+.board-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.board-column {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.column-header h2 {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.new-col {
+  background-color: rgba(234, 179, 8, 0.15);
+}
+
+.prep-col {
+  background-color: rgba(59, 130, 246, 0.14);
+}
+
+.served-col {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+.count-badge {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.orders-stack {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease;
+}
+
+.order-card:hover {
+  border-color: rgba(234, 179, 8, 0.35);
+}
+
+.order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.table-tag {
+  background-color: rgba(234, 179, 8, 0.18);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.order-time {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.order-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+  padding: 8px 0;
+}
+
+.order-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.order-total {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.action-btn {
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.accept-btn {
+  background-color: var(--accent);
+  color: #111827;
+}
+
+.accept-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.complete-btn {
+  background-color: var(--success);
+  color: #052e16;
+}
+
+/* የጠረጴዛ ሂሳቦች ማጠቃለያ */
+.bills-section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.bills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.bill-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.2s ease;
+}
+
+.bill-card:hover {
+  border-color: rgba(234, 179, 8, 0.32);
+}
+
+.bill-table {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.bill-amount {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.bill-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  padding: 24px 10px;
+}
+
+@media (max-width: 960px) {
+  .board-layout {
+    grid-template-columns: 1fr;
+  }
+}

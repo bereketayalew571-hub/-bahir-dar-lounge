@@ -1,0 +1,332 @@
+.admin-body {
+  padding-bottom: 48px;
+}
+
+/* 1. ራስጌ (Header) */
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.admin-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.admin-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-link-btn {
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link-btn:hover {
+  border-color: var(--accent);
+}
+
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 2. የዕለት ሽያጭ ማጠቃለያ (Sales Stats) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  border-color: rgba(234, 179, 8, 0.35);
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+/* 3. ሁለት ዓምድ አቀማመጥ (Two Column Layout) */
+.admin-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 920px) {
+  .admin-two-col {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: start;
+  }
+}
+
+.right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.panel-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.panel-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+/* የሜኑ መጨመሪያ ፎርም */
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.add-form input,
+.add-form select,
+.qr-controls input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.add-form input:focus,
+.add-form select:focus,
+.qr-controls input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.primary-admin-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--accent);
+  color: #111827;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.primary-admin-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* የሜኑ ዝርዝር ረድፎች */
+.admin-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-menu-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease;
+}
+
+.admin-menu-row:hover {
+  border-color: rgba(234, 179, 8, 0.28);
+}
+
+.admin-item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.admin-item-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.admin-item-cat {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.admin-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-edit-input {
+  width: 82px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.small-btn {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stock-btn.out {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.stock-btn.in {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.delete-btn {
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+}
+
+/* QR Code አመንጪ */
+.qr-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.qr-preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--bg-elevated);
+  border: 1px dashed rgba(234, 179, 8, 0.35);
+  text-align: center;
+}
+
+.qr-preview-box img {
+  width: 170px;
+  height: 170px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  padding: 8px;
+}
+
+.qr-label {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.qr-url-text {
+  color: var(--text-muted);
+  word-break: break-all;
+  font-size: 0.76rem;
+}
+
+/* የቀን መዝጊያ */
+.danger-zone {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.danger-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.danger-btn:hover {
+  background-color: rgba(239, 68, 68, 0.28);
+}

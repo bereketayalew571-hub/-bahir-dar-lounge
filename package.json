@@ -1,0 +1,12 @@
+{
+  "name": "bahir-dar-lounge",
+  "version": "1.0.0",
+  "description": "Bahir Dar Lounge QR Ordering Backend Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}

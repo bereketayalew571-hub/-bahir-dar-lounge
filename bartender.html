@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahir Dar Lounge — የባርማን ዳሽቦርድ (Bartender)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/bartender.css" />
+</head>
+<body class="bartender-body">
+  <!-- 1. የላይኛው አሞሌ (Header) -->
+  <header class="bartender-header">
+    <div>
+      <h1 class="brand-title">🍺 የባርማን ትዕዛዝ ዳሽቦርድ</h1>
+      <p class="brand-subtitle">Bahir Dar Lounge — የጠረጴዛ ትዕዛዞች፣ የአስተናጋጅ ጥሪ እና ሂሳቦች</p>
+    </div>
+
+    <div class="header-actions">
+      <button id="sound-toggle-btn" class="header-btn" type="button">🔊 ድምፅ በርቷል</button>
+      <button id="refresh-btn" class="header-btn" type="button">🔄 አድስ</button>
+      <a href="admin.html" class="header-link">⚙️ ባለቤት (Admin)</a>
+      <button id="logout-btn" class="header-btn" type="button">🚪 ውጣ (Logout)</button>
+    </div>
+  </header>
+
+  <main class="bartender-container">
+    <!-- 2. የአስተናጋጅ ጥሪዎች ማንቂያ (Waiter Calls) -->
+    <section id="waiter-calls-section" class="waiter-section hidden" aria-label="የአስተናጋጅ ጥሪዎች">
+      <h2 class="section-heading">🔔 የአስተናጋጅ ጥሪዎች</h2>
+      <div id="waiter-calls-list" class="waiter-calls-list"></div>
+    </section>
+
+    <!-- 3. የትዕዛዝ ሂደት ቦርድ (3 Columns) -->
+    <section class="board-layout" aria-label="የትዕዛዝ ቦርድ">
+      <div class="board-column">
+        <div class="column-header new-col">
+          <h2>አዲስ ትዕዛዝ</h2>
+          <span id="count-new" class="count-badge">0</span>
+        </div>
+        <div id="orders-new" class="orders-stack"></div>
+      </div>
+
+      <div class="board-column">
+        <div class="column-header prep-col">
+          <h2>በመዘጋጀት ላይ</h2>
+          <span id="count-preparing" class="count-badge">0</span>
+        </div>
+        <div id="orders-preparing" class="orders-stack"></div>
+      </div>
+
+      <div class="board-column">
+        <div class="column-header served-col">
+          <h2>ተልኳል (Served)</h2>
+          <span id="count-served" class="count-badge">0</span>
+        </div>
+        <div id="orders-served" class="orders-stack"></div>
+      </div>
+    </section>
+
+    <!-- 4. የጠረጴዛዎች ጠቅላላ ሂሳብ ማጠቃለያ (Table Bills) -->
+    <section class="bills-section" aria-label="የጠረጴዛ ሂሳቦች">
+      <h2 class="section-heading">🧾 የጠረጴዛ ሂሳቦች ማጠቃለያ</h2>
+      <div id="table-bills-grid" class="bills-grid"></div>
+    </section>
+  </main>
+
+<script src="js/bartender.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahir Dar Lounge — የባለቤቱ የቁጥጥር ገጽ (Admin)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- 1. ራስጌ (Header) -->
+  <header class="admin-header">
+    <div>
+      <h1 class="admin-title">⚙️ የባለቤቱ የቁጥጥር ገጽ (Admin Panel)</h1>
+      <p class="admin-subtitle">Bahir Dar Lounge — ሽያጭ፣ ሜኑ፣ ዋጋ እና QR መቆጣጠሪያ</p>
+    </div>
+    <div class="admin-nav-links">
+      <a href="bartender.html" class="nav-link-btn">🍺 የባርማን ዳሽቦርድ</a>
+      <a href="index.html?table=1" class="nav-link-btn">📱 የደንበኛ ሜኑ</a>
+      <button id="logout-btn" type="button" class="nav-link-btn">🚪 ውጣ (Logout)</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- 2. የዕለት ሽያጭ ማጠቃለያ (Sales Stats) -->
+    <section class="stats-grid" aria-label="የዕለት ሽያጭ ማጠቃለያ">
+      <div class="stat-card">
+        <span class="stat-label">የዛሬ ጠቅላላ ገቢ</span>
+        <strong id="stat-revenue" class="stat-value accent-text">0 ብር</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">ጠቅላላ ትዕዛዞች</span>
+        <strong id="stat-orders" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">በብዛት የተሸጠ</span>
+        <strong id="stat-top-item" class="stat-value">-</strong>
+      </div>
+    </section>
+
+    <!-- 3. የሜኑ እና ዋጋ መቆጣጠሪያ + QR አመንጪ + PIN መቀየሪያ + የቀን መዝጊያ -->
+    <div class="admin-two-col">
+      <!-- ግራ ዓምድ: አዲስ መጠጥ መጨመሪያ እና ዝርዝር -->
+      <section class="panel-card">
+        <h2 class="panel-heading">🍹 የሜኑ እና ዋጋ መቆጣጠሪያ</h2>
+
+        <form id="add-item-form" class="add-form">
+          <input
+            type="text"
+            id="item-name-input"
+            placeholder="የመጠጥ/ምግብ ስም (ለምሳሌ፡ ሐበሻ ቢራ)"
+            required
+          />
+          <div class="form-row">
+            <input
+              type="number"
+              id="item-price-input"
+              placeholder="ዋጋ (ብር)"
+              min="1"
+              required
+            />
+            <select id="item-cat-input">
+              <option value="draft_beer">ድራፍትና ቢራ</option>
+              <option value="soft_water">ለስላሳና ውሃ</option>
+              <option value="spirits">ውስኪና አረቄ</option>
+              <option value="food">ምግብና መክሰስ</option>
+            </select>
+          </div>
+          <button type="submit" class="primary-admin-btn">+ ወደ ሜኑ ጨምር</button>
+        </form>
+
+        <div id="admin-menu-list" class="admin-menu-list"></div>
+      </section>
+
+      <!-- ቀኝ ዓምድ: QR Code አመንጪ፣ PIN መቀየሪያ እና የቀን መዝጊያ -->
+      <div class="right-stack">
+        <section class="panel-card">
+          <h2 class="panel-heading">📱 የጠረጴዛ QR Code አመንጪ</h2>
+          <p class="panel-desc">የጠረጴዛ ቁጥር ያስገቡና ለጠረጴዛው የሚለጠፍ QR Code ያዘጋጁ።</p>
+
+          <div class="qr-controls">
+            <input
+              type="number"
+              id="qr-table-input"
+              min="1"
+              max="100"
+              value="1"
+              placeholder="ጠረጴዛ ቁጥር"
+            />
+            <button id="generate-qr-btn" type="button" class="primary-admin-btn">
+              QR ፍጠር
+            </button>
+          </div>
+
+          <div id="qr-preview-box" class="qr-preview-box">
+            <img id="qr-image" src="" alt="የጠረጴዛ QR Code" />
+            <p id="qr-label" class="qr-label">ጠረጴዛ ቁጥር 1</p>
+            <small id="qr-url-text" class="qr-url-text"></small>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px;">
+              <button id="download-qr-btn" type="button" class="small-btn">⬇️ QR አውርድ</button>
+              <button id="print-qr-btn" type="button" class="small-btn">🖨️ QR አትም</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h2 class="panel-heading">🔑 የPIN ኮድ መቀየሪያ</h2>
+          <p class="panel-desc">የባርማኑን ወይም የባለቤቱን የመግቢያ PIN ያድሱ (ቢያንስ 4 አሃዝ)።</p>
+
+          <form id="change-pin-form" class="add-form">
+            <select id="pin-target-role">
+              <option value="bartender">የባርማን PIN ቀይር</option>
+              <option value="admin">የባለቤት PIN ቀይር</option>
+            </select>
+
+            <div class="pin-input-wrap" style="position: relative; display: flex; align-items: center;">
+              <input
+                type="password"
+                id="current-admin-pin-input"
+                inputmode="numeric"
+                placeholder="የአሁኑ የባለቤት PIN"
+                style="width: 100%; padding-right: 42px;"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-current-pin-btn"
+                aria-label="PIN አሳይ ወይም ደብቅ"
+                style="position: absolute; right: 10px; background: none; border: none; color: inherit; cursor: pointer; font-size: 1rem;"
+              >👁</button>
+            </div>
+
+            <div class="pin-input-wrap" style="position: relative; display: flex; align-items: center;">
+              <input
+                type="password"
+                id="new-pin-input"
+                inputmode="numeric"
+                minlength="4"
+                placeholder="አዲስ PIN (ቢያንስ 4 አሃዝ)"
+                style="width: 100%; padding-right: 42px;"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-new-pin-btn"
+                aria-label="አዲስ PIN አሳይ ወይም ደብቅ"
+                style="position: absolute; right: 10px; background: none; border: none; color: inherit; cursor: pointer; font-size: 1rem;"
+              >👁</button>
+            </div>
+
+            <small id="pin-change-status" class="status-hint">
+              አዲሱ PIN ወዲያውኑ በመግቢያ ገጽ ላይ ይሠራል።
+            </small>
+
+            <button type="submit" class="primary-admin-btn">PIN ቀይር</button>
+          </form>
+        </section>
+
+        <section class="panel-card danger-zone">
+          <h2 class="panel-heading">🧹 የዕለት ሂሳብ መዝጊያ</h2>
+          <p class="panel-desc">ማታ ሥራ ሲጠናቀቅ የዛሬውን ትዕዛዞች አጽድቶ ለነገ ዝግጁ ያደርጋል።</p>
+          <button id="reset-day-btn" type="button" class="danger-btn">
+            የዛሬውን ትዕዛዞች አጽዳ (Reset Day)
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

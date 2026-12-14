@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahir Dar Lounge — QR ማዘዣ</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 1. ራስጌ (Header) -->
+  <header class="top-header">
+    <div class="brand-block">
+      <h1 class="lounge-name">Bahir Dar Lounge</h1>
+      <span id="table-badge" class="table-badge">ጠረጴዛ ቁጥር 1</span>
+    </div>
+    <button id="call-waiter-btn" class="waiter-btn" type="button">
+      🔔 አስተናጋጅ ጥራ
+    </button>
+  </header>
+
+  <!-- 2. የምድብ ማጣሪያ (Category Tabs) -->
+  <nav class="category-bar" aria-label="የምድብ ማጣሪያ">
+    <button class="cat-btn active" data-category="all" type="button">ሁሉም</button>
+    <button class="cat-btn" data-category="draft_beer" type="button">ድራፍትና ቢራ</button>
+    <button class="cat-btn" data-category="soft_water" type="button">ለስላሳና ውሃ</button>
+    <button class="cat-btn" data-category="spirits" type="button">ውስኪና አረቄ</button>
+    <button class="cat-btn" data-category="food" type="button">ምግብና መክሰስ</button>
+  </nav>
+
+  <!-- 3. የመጠጥ እና ምግብ ዝርዝር (Menu Items) -->
+  <main class="main-content">
+    <section id="customer-order-status" class="customer-status-card hidden" aria-live="polite">
+      <span class="status-label">የትዕዛዝዎ ሁኔታ:</span>
+      <strong id="customer-status-text" class="status-value">-</strong>
+    </section>
+
+    <section id="menu-list" class="menu-grid" aria-label="የሜኑ ዝርዝር">
+      <!-- ዕቃዎች በ customer.js በራስ ይገባሉ -->
+    </section>
+  </main>
+
+  <!-- የትዕዛዝ ማስታወሻ ሳጥን (አማራጭ) -->
+  <div class="order-note-box">
+    <input
+      type="text"
+      id="order-note-input"
+      class="order-note-input"
+      placeholder="ልዩ ማስታወሻ (አማራጭ — ለምሳሌ፦ ቀዝቃዛ ይሁን)"
+      maxlength="120"
+    />
+  </div>
+
+  <!-- 4. የታችኛው የትዕዛዝ ባር (Sticky Bottom Cart) -->
+  <footer id="cart-bar" class="cart-bar hidden">
+    <div class="cart-summary">
+      <span id="cart-count" class="cart-count">0 ዕቃዎች</span>
+      <strong id="cart-total" class="cart-total">0 ብር</strong>
+    </div>
+    <button id="order-now-btn" class="order-btn" type="button">
+      አሁን እዘዝ
+    </button>
+  </footer>
+
+  <!-- 5. የማረጋገጫ ሞዳል (Confirmation Modal) -->
+  <div id="confirmation-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="modal-icon" class="modal-icon">✅</div>
+      <h2 id="modal-title" class="modal-title">ትዕዛዝዎ ደርሷል!</h2>
+      <p id="modal-message" class="modal-message">
+        ትዕዛዝዎ ወደ ባርማኑ ተልኳል። በጥቂት ደቂቃዎች ውስጥ ይመጣልዎታል።
+      </p>
+      <button id="close-modal-btn" class="modal-btn" type="button">እሺ</button>
+    </div>
+  </div>
+  
+<script src="js/customer.js"></script>
+</body>
+</html>
