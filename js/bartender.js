@@ -82,9 +82,10 @@ function initBartenderPage() {
       .map((item) => `<li>${item.qty}× ${item.name} — <strong>${item.price * item.qty} ብር</strong></li>`)
       .join("");
 
-    const createdMs = Number(order.createdAtMs) || 0;
-    const elapsedMinutes = createdMs > 0 ? Math.floor((Date.now() - createdMs) / 60000) : 0;
-    const isDelayed = order.status !== "served" && elapsedMinutes >= 10;
+    const createdMs = Number(order.createdAtMs);
+    const diffMs = Number.isFinite(createdMs) && createdMs > 0 ? Date.now() - createdMs : 0;
+    const elapsedMinutes = diffMs > 0 ? Math.floor(diffMs / 60000) : 0;
+    const isDelayed = order.status !== "served" && elapsedMinutes >= 10 && elapsedMinutes < 720;
 
     const noteHtml =
       order.note && String(order.note).trim()
